@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LanVideoPad2.App/LanVideoPad2.App.csproj" />
+    <Project Path="src/LanVideoPad2.Core/LanVideoPad2.Core.csproj" />
+  </Folder>
+</Solution>
