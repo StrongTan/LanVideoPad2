@@ -17,4 +17,29 @@
 
 通常不需要按机型写专门代码。当前方案和示例仍需在实际目标手机上验证。
 
+## 桌面 MVP
+
+仓库现在包含一个 WPF 桌面应用入口：
+
+- 自动读取已连接的 Android 设备状态。
+- 区分已授权、未授权、离线和未知状态。
+- 从官方 scrcpy 包启动投屏，并使用 `--no-audio`。
+- 将打卡记录保存在本机 `%LOCALAPPDATA%\LanVideoPad2\check-ins.json`。
+
+构建：
+
+```powershell
+dotnet build LanVideoPad2.slnx
+dotnet run --project src/LanVideoPad2.App
+```
+
+项目默认从 `%LOCALAPPDATA%\AndroidMirror\scrcpy` 查找 `adb.exe` 和 `scrcpy.exe`。
+也可以设置 `LANVIDEOPAD2_TOOLS` 环境变量指向官方 scrcpy 解压目录。
+
+运行核心测试：
+
+```powershell
+dotnet run --project tests/LanVideoPad2.Tests
+```
+
 
