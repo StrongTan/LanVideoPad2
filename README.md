@@ -1,6 +1,6 @@
 # LanVideoPad2
 
-打卡项目。未来计划加入 Android 手机投屏控制，作为打卡流程的人机交互入口。
+打卡项目。Windows 桌面 MVP 已包含 Android USB 投屏入口和本机打卡演示记录；真实考勤服务集成与不同设备的实机验证仍待完成。
 
 ## Android 投屏部署
 
@@ -26,7 +26,9 @@
 - 从官方 scrcpy 包启动投屏，并使用 `--no-audio`。
 - 将打卡记录保存在本机 `%LOCALAPPDATA%\LanVideoPad2\check-ins.json`。
 
-构建：
+Windows 首次运行所需的 .NET SDK、scrcpy/ADB 下载、USB 授权、构建启动和故障排查步骤见[Windows 桌面版运行指南](docs/Windows桌面版运行指南.md)。
+
+快速构建和启动：
 
 ```powershell
 dotnet build LanVideoPad2.slnx
