@@ -4,7 +4,17 @@
 
 ## Android 投屏部署
 
-新电脑连接新安卓手机的前置软件、USB 调试授权、机型识别、驱动和排障步骤见[部署方案](docs/投屏部署方案_新电脑与新手机.md)。
+新电脑连接新安卓手机的前置软件、USB 调试授权、机型识别、驱动和排障步骤见[部署方案](docs/投屏部署方案_新电脑与新手机.md)。通用启动脚本示例见 [`examples/Start-Mirror-Example.cmd`](examples/Start-Mirror-Example.cmd)。示例里的路径、设备序列号和启动参数均可按说明调整；没有包含任何旧手机的真实序列号。
 
-目前方案基于 scrcpy + ADB 的通用 USB 控制流程；通常无需为每个手机型号编写专门代码。具体新设备仍需按文档逐台验证。
+## 给未来 AI 的部署指引
+
+当需要在新电脑部署投屏时，先读上面的部署方案，再按以下顺序处理：
+
+1. 先下载原始投屏软件：打开 [scrcpy 官方最新发布页](https://github.com/Genymobile/scrcpy/releases/latest)，按电脑架构下载 Windows ZIP 并解压。完整步骤见 [scrcpy 官方 Windows 文档](https://github.com/Genymobile/scrcpy/blob/master/doc/windows.md)。scrcpy 的 Windows 发布包包含 ADB，不要假定它已经安装，也不要从第三方站下载。
+2. 如确实需要单独的 ADB，再从 [Android 官方 Platform-Tools 页面](https://developer.android.com/tools/releases/platform-tools)下载 Windows 包。只有 ADB 看不到手机时，才按 [Android 官方 OEM 驱动索引](https://developer.android.com/studio/run/oem-usb)查找厂商驱动。
+3. 先在手机开启并授权 USB 调试，再运行 `.\adb.exe devices -l` 识别已授权设备；不要把示例中的占位符当成真实值，也不要将实际序列号写回公开文件。
+4. 上传或运行设备专用脚本前，先检查脚本顶部标明的可替换字段，并让用户确认目标设备。
+
+通常不需要按机型写专门代码。当前方案和示例仍需在实际目标手机上验证。
+
 
